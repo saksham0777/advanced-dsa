@@ -36,6 +36,14 @@ bool isSameTree(Node* a, Node* b){
     return isSameTree(a->left, b->left)&&isSameTree(a->right, b->right);
 }
 
+bool isSubTree(Node* root, Node* subroot){
+    if(root==nullptr||subroot==nullptr) return root==subroot;
+    if(root->data==subroot->data&&isSameTree(root, subroot)){
+        return true;
+    }
+    return isSubTree(root->left, subroot)||isSubTree(root->right, subroot);
+}
+
 int main(){
 
     vector<int> preOrder1={1, 2, -1, -1, 3, -1, -1};
@@ -52,6 +60,13 @@ int main(){
     }
     else{
         cout<<"tree is not same";
+    }
+    cout<<endl;
+    if(isSubTree(root1, root2)==true){
+        cout<<"tree has subtree";
+    }
+    else{
+        cout<<"tree does not have subtree";
     }
 
     return 0;
